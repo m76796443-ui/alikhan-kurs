@@ -653,9 +653,10 @@ body.lock{overflow:hidden}
         <div class="em">Variantlardan birini tanlang</div>
       </div>
       <div class="fl" data-f="when"><span>Bu kurs siz uchun qanchalik muhim? <i>*</i></span>
-        <label class="rd"><input type="radio" name="when" value="O‘ta muhim">O‘ta muhim 🔥</label>
+        <label class="rd"><input type="radio" name="when" value="Zarur">Zarur 🔥</label>
+        <label class="rd"><input type="radio" name="when" value="Juda muhim">Juda muhim</label>
+        <label class="rd"><input type="radio" name="when" value="O‘rtacha muhim">O‘rtacha muhim</label>
         <label class="rd"><input type="radio" name="when" value="Unchalik emas">Unchalik emas</label>
-        <label class="rd"><input type="radio" name="when" value="Hozir muhim emas">Hozir muhim emas</label>
         <div class="em">Variantlardan birini tanlang</div>
       </div>
       <div class="fl" data-f="ready"><span>Kursga to‘lov qilishga tayyormisiz? <i>*</i></span>
@@ -712,8 +713,8 @@ body.lock{overflow:hidden}
   var TG='alikhan_aba2_Admin',tmr;
   /* FILTR: Sovuq -> adminga yo'naltirilmaydi; Issiq / Iliq -> Telegram adminga */
   function segment(d){
-    if(d.when==='Hozir muhim emas'||d.ready==='Hozircha tayyor emasman'||d.goal==='Shunchaki qiziqish, o‘zim uchun'||(d.job==='Ishsizman'&&d.income==='Hozircha daromadim yo‘q'))return 'sovuq';
-    if(d.when==='O‘ta muhim'&&d.income!=='Hozircha daromadim yo‘q')return 'issiq';
+    if(d.when==='Unchalik emas'||d.ready==='Hozircha tayyor emasman'||d.goal==='Shunchaki qiziqish, o‘zim uchun'||(d.job==='Ishsizman'&&d.income==='Hozircha daromadim yo‘q'))return 'sovuq';
+    if((d.when==='Zarur'||d.when==='Juda muhim')&&d.income!=='Hozircha daromadim yo‘q')return 'issiq';
     return 'iliq';
   }
   var ph=f.elements['phone'];
