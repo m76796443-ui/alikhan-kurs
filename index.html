@@ -333,6 +333,9 @@ body.lock{overflow:hidden}
 .ab .rd:has(input:checked){border-color:var(--gold);background:rgba(217,180,108,.1)}
 .ab .pp .btn{margin-top:6px}
 .ab .cg .rd:last-child:nth-child(odd){grid-column:1/-1}
+.ab .pp .ok-hot,.ab .pp .ok-cold{display:none}
+.ab .pp.hot .ok-hot,.ab .pp.cold .ok-cold{display:block}
+.ab .pp .ok-timer{display:block;margin-top:14px;font-size:13px;color:var(--mut)}
 .ab .pp .cc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 .ab .pp .cc button{appearance:none;cursor:pointer;font:600 13px/1.2 Manrope,sans-serif;color:inherit;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 13px;min-height:36px;transition:border-color .2s,background .2s}
 .ab .pp .cc button:hover{border-color:rgba(217,180,108,.6)}
@@ -612,13 +615,13 @@ body.lock{overflow:hidden}
       <label class="fl" data-f="name"><span>Ismingiz <i>*</i></span><input type="text" name="name" autocomplete="name" placeholder="Masalan: Aziz"><div class="em">Ismingizni yozing</div></label>
       <div class="fl" data-f="phone"><span>Telefon raqamingiz <i>*</i></span><div class="cc" role="group" aria-label="Davlatni tanlang"><button type="button" data-cc="998" class="on">O‘zbekiston +998</button><button type="button" data-cc="7">Rossiya / Qozog‘iston +7</button><button type="button" data-cc="">Boshqa davlat</button></div><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+998 90 123 45 67" value="+998 " aria-label="Telefon raqamingiz"><small>Telegram ochiq bo‘lgan raqamni yozing. Chet eldan bo‘lsangiz, davlatni tanlang yoki raqamni davlat kodi bilan yozing.</small><div class="em">Raqamni davlat kodi bilan to‘liq kiriting. Masalan: +998 90 123 45 67 yoki +7 912 345 67 89</div></div>
       <label class="fl" data-f="instagram"><span>Telegram username’ingiz <i>*</i></span><input type="text" name="instagram" placeholder="@username" autocapitalize="off" autocorrect="off" spellcheck="false"><small>Telegram’dagi @ bilan boshlanadigan nomingiz. Username bo‘lmasa, “yo‘q” deb yozing</small><div class="em">Telegram username’ingizni yozing</div></label>
-      <div class="fl" data-f="job"><span>Hozir nima bilan shug‘ullanasiz? <i>*</i></span><div class="cg">
-        <label class="rd sm"><input type="radio" name="job" value="Talabaman">Talabaman</label>
-        <label class="rd sm"><input type="radio" name="job" value="Ishlayman">Ishlayman</label>
+      <div class="fl" data-f="job"><span>Hozir qayerda ishlaysiz yoki nima bilan shug‘ullanasiz? <i>*</i></span><div class="cg">
         <label class="rd sm"><input type="radio" name="job" value="Ishsizman">Ishsizman</label>
-        <label class="rd sm"><input type="radio" name="job" value="Tadbirkorman">Tadbirkorman</label>
-        <label class="rd sm"><input type="radio" name="job" value="Bloger / kontent yarataman">Bloger / kontent yarataman</label>
-        <label class="rd sm"><input type="radio" name="job" value="Videograf, mobilograf yoki montajyorman">Videograf / mobilograf / montajyor</label>
+        <label class="rd sm"><input type="radio" name="job" value="Talabaman">Talabaman</label>
+        <label class="rd sm"><input type="radio" name="job" value="Davlat tashkilotida ishlayman">Davlat tashkilotida ishlayman</label>
+        <label class="rd sm"><input type="radio" name="job" value="Xususiy kompaniyada ishlayman">Xususiy kompaniyada ishlayman</label>
+        <label class="rd sm"><input type="radio" name="job" value="O‘z biznesim bor (tadbirkorman)">O‘z biznesim bor (tadbirkorman)</label>
+        <label class="rd sm"><input type="radio" name="job" value="Bloger / mobilograf / kontent sohasidaman">Bloger / mobilograf / kontent sohasidaman</label>
         <label class="rd sm"><input type="radio" name="job" value="Boshqa">Boshqa</label>
       </div><div class="em">Variantlardan birini tanlang</div></div>
       <div class="fl" data-f="income"><span>Hozir oyiga qancha daromad topasiz? <i>*</i></span><small style="margin:-2px 0 10px">Javobingiz faqat menejerga ko‘rinadi</small><div class="cg">
@@ -629,11 +632,11 @@ body.lock{overflow:hidden}
         <label class="rd sm"><input type="radio" name="income" value="15 mln so‘mdan ko‘p">15 mln so‘mdan ko‘p</label>
       </div><div class="em">Variantlardan birini tanlang</div></div>
       <div class="fl" data-f="goal"><span>Kursdan asosiy maqsadingiz nima? <i>*</i></span>
-        <label class="rd"><input type="radio" name="goal" value="Blogni noldan boshlash">Blogni noldan boshlash</label>
-        <label class="rd"><input type="radio" name="goal" value="Biznesimni Instagram orqali rivojlantirish">Biznesimni Instagram orqali rivojlantirish</label>
-        <label class="rd"><input type="radio" name="goal" value="Mobilograf / montajyor bo‘lib daromad topish">Mobilograf / montajyor bo‘lib daromad topish</label>
+        <label class="rd"><input type="radio" name="goal" value="Kontent orqali daromad topish">Kontent orqali daromad topish</label>
+        <label class="rd"><input type="radio" name="goal" value="Biznesimni rivojlantirish va sotuvni oshirish">Biznesimni rivojlantirish va sotuvni oshirish</label>
+        <label class="rd"><input type="radio" name="goal" value="Mobilograf / montajyor bo‘lib ishlash">Mobilograf / montajyor bo‘lib ishlash</label>
         <label class="rd"><input type="radio" name="goal" value="Shaxsiy brend qurish va tanilish">Shaxsiy brend qurish va tanilish</label>
-        <label class="rd"><input type="radio" name="goal" value="Kontentdan daromad topish">Kontentdan daromad topish</label>
+        <label class="rd"><input type="radio" name="goal" value="Shunchaki qiziqish, o‘zim uchun">Shunchaki qiziqish, o‘zim uchun</label>
         <div class="em">Variantlardan birini tanlang</div>
       </div>
       <div class="fl" data-f="level"><span>Kontent yaratishda hozirgi darajangiz qanday? <i>*</i></span>
@@ -649,10 +652,10 @@ body.lock{overflow:hidden}
         <label class="rd"><input type="radio" name="format" value="Hali bilmayman — maslahat kerak">Hali bilmayman — maslahat kerak</label>
         <div class="em">Variantlardan birini tanlang</div>
       </div>
-      <div class="fl" data-f="when"><span>Kursni qachon boshlashni rejalashtiryapsiz? <i>*</i></span>
-        <label class="rd"><input type="radio" name="when" value="Hoziroq, yaqin kunlarda">Hoziroq, yaqin kunlarda</label>
-        <label class="rd"><input type="radio" name="when" value="1 oy ichida">1 oy ichida</label>
-        <label class="rd"><input type="radio" name="when" value="Keyinroq, hozircha qiziqib turibman">Keyinroq, hozircha qiziqib turibman</label>
+      <div class="fl" data-f="when"><span>Bu kurs siz uchun qanchalik muhim? <i>*</i></span>
+        <label class="rd"><input type="radio" name="when" value="O‘ta muhim">O‘ta muhim 🔥</label>
+        <label class="rd"><input type="radio" name="when" value="Unchalik emas">Unchalik emas</label>
+        <label class="rd"><input type="radio" name="when" value="Hozir muhim emas">Hozir muhim emas</label>
         <div class="em">Variantlardan birini tanlang</div>
       </div>
       <div class="fl" data-f="ready"><span>Kursga to‘lov qilishga tayyormisiz? <i>*</i></span>
@@ -667,8 +670,15 @@ body.lock{overflow:hidden}
     <div class="pp-ok">
       <div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h3>Arizangiz qabul qilindi!</h3>
-      <p>Menejerimiz <b>24 soat ichida</b> siz bilan bog‘lanib, kurs va joy band qilish tartibini aytib beradi. Savollaringiz bo‘lsa, adminga Telegram’da yozing.</p>
-      <a class="btn" href="https://t.me/alikhan_aba2_Admin" target="_blank" rel="noopener">@alikhan_aba2_Admin <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="ok-hot">
+        <p>Narxlar va kurs haqidagi to‘liq ma’lumotni <b>Telegram’da</b> yuboramiz. Quyidagi tugmani bosing va adminga yozilgan xabarni yuboring.</p>
+        <a class="btn" data-tg href="https://t.me/alikhan_aba2_Admin" target="_blank" rel="noopener">Telegram’da narxlarni olish <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <small class="ok-timer"></small>
+      </div>
+      <div class="ok-cold">
+        <p>Rahmat! Kurs hozir siz uchun dolzarb bo‘lmasa, Instagram’da Alikhan Abaning bepul foydali videolarini kuzatib boring. Tayyor bo‘lganingizda bemalol qayta ariza qoldiring.</p>
+        <a class="btn" href="https://www.instagram.com/alikhan_aba2/" target="_blank" rel="noopener">Instagram’ni ochish <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
     </div>
   </div>
 </div>
@@ -694,11 +704,18 @@ body.lock{overflow:hidden}
   var ENDPOINT='https://script.google.com/macros/s/AKfycbxCfZ5qQxTcgS2hRMh3adDXlXmZTvNyldwt7p6nKLUh5IU0p3X7Azi_iO2daMZ_pu5J/exec';
   var pp=document.getElementById('ariza'),f=pp.querySelector('form'),btn=f.querySelector('button[type=submit]'),last;
   function open(e){if(e)e.preventDefault();last=document.activeElement;pp.classList.remove('done');pp.classList.add('on');document.body.classList.add('lock');setTimeout(function(){try{f.elements['name'].focus({preventScroll:true})}catch(x){}},350)}
-  function close(){pp.classList.remove('on');document.body.classList.remove('lock');if(last)last.focus()}
+  function close(){clearInterval(tmr);pp.classList.remove('on');document.body.classList.remove('lock');if(last)last.focus()}
   document.querySelectorAll('[data-open]').forEach(function(a){a.addEventListener('click',open)});
   pp.querySelectorAll('[data-close]').forEach(function(a){a.addEventListener('click',close)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pp.classList.contains('on'))close()});
   if(location.hash==='#ariza')open();
+  var TG='alikhan_aba2_Admin',tmr;
+  /* FILTR: Sovuq -> adminga yo'naltirilmaydi; Issiq / Iliq -> Telegram adminga */
+  function segment(d){
+    if(d.when==='Hozir muhim emas'||d.ready==='Hozircha tayyor emasman'||d.goal==='Shunchaki qiziqish, o‘zim uchun'||(d.job==='Ishsizman'&&d.income==='Hozircha daromadim yo‘q'))return 'sovuq';
+    if(d.when==='O‘ta muhim'&&d.income!=='Hozircha daromadim yo‘q')return 'issiq';
+    return 'iliq';
+  }
   var ph=f.elements['phone'];
   var ccb=f.querySelectorAll('[data-cc]');
   function fmt(v){var d=v.replace(/\D/g,'').slice(0,15),x;
@@ -727,7 +744,7 @@ body.lock{overflow:hidden}
     if(i>-1){var el=f.querySelector('[data-f="'+keys[i]+'"]');el.scrollIntoView({behavior:'smooth',block:'center'});var inp=el.querySelector('input[type=text],input[type=tel]');if(inp)inp.focus({preventScroll:true});return}
     d.page=location.href;d.utm=location.search.slice(1);
     btn.disabled=true;btn.textContent='Yuborilmoqda...';
-    var done=function(){pp.classList.add('done');pp.querySelector('.pp-box').scrollTop=0;f.reset();ph.value='+998 ';mark();btn.disabled=false;btn.textContent='Ariza yuborish'};
+    var seg=segment(d);d.filtr=seg;var msg='Assalomu alaykum! Saytda kursga ariza qoldirdim.\nIsmim: '+d.name+'\nFormat: '+d.format.split(' — ')[0]+'\n#'+seg+'_lid';var url='https://t.me/'+TG+'?text='+encodeURIComponent(msg);var done=function(){pp.classList.remove('hot','cold');pp.classList.add(seg==='sovuq'?'cold':'hot');var a=pp.querySelector('[data-tg]');a.href=url;clearInterval(tmr);if(seg!=='sovuq'){var n=4,tx=pp.querySelector('.ok-timer');tx.textContent=n+' soniyadan keyin Telegram o‘zi ochiladi';tmr=setInterval(function(){n--;if(n>0){tx.textContent=n+' soniyadan keyin Telegram o‘zi ochiladi'}else{clearInterval(tmr);tx.textContent='';location.href=url}},1000)}pp.classList.add('done');pp.querySelector('.pp-box').scrollTop=0;f.reset();ph.value='+998 ';mark();btn.disabled=false;btn.textContent='Ariza yuborish'};
     if(ENDPOINT.indexOf('https://')!==0){console.warn('ENDPOINT sozlanmagan',d);return done()}
     fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}).then(done).catch(function(){btn.disabled=false;btn.textContent='Ariza yuborish';alert('Internet bilan muammo. Qaytadan urinib ko‘ring.')});
   });
