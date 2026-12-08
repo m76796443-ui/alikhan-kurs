@@ -711,7 +711,7 @@ body.lock{overflow:hidden}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pp.classList.contains('on'))close()});
   if(location.hash==='#ariza')open();
   var TG='alikhan_aba2_Admin',tmr;
-  /* FILTR: Sovuq -> adminga yo'naltirilmaydi; Issiq / Iliq -> Telegram adminga */
+  /* FILTR: hamma lid Telegram adminga yo'naltiriladi; xabardagi #issiq_lid / #iliq_lid / #sovuq_lid belgisi bilan ajratiladi */
   function segment(d){
     if(d.when==='Unchalik emas'||d.ready==='Hozircha tayyor emasman'||d.goal==='Shunchaki qiziqish, o‘zim uchun'||(d.job==='Ishsizman'&&d.income==='Hozircha daromadim yo‘q'))return 'sovuq';
     if((d.when==='Zarur'||d.when==='Juda muhim')&&d.income!=='Hozircha daromadim yo‘q')return 'issiq';
@@ -745,7 +745,7 @@ body.lock{overflow:hidden}
     if(i>-1){var el=f.querySelector('[data-f="'+keys[i]+'"]');el.scrollIntoView({behavior:'smooth',block:'center'});var inp=el.querySelector('input[type=text],input[type=tel]');if(inp)inp.focus({preventScroll:true});return}
     d.page=location.href;d.utm=location.search.slice(1);
     btn.disabled=true;btn.textContent='Yuborilmoqda...';
-    var seg=segment(d);d.filtr=seg;var msg='Assalomu alaykum! Saytda kursga ariza qoldirdim.\nIsmim: '+d.name+'\nFormat: '+d.format.split(' — ')[0]+'\n#'+seg+'_lid';var url='https://t.me/'+TG+'?text='+encodeURIComponent(msg);var done=function(){pp.classList.remove('hot','cold');pp.classList.add(seg==='sovuq'?'cold':'hot');var a=pp.querySelector('[data-tg]');a.href=url;clearInterval(tmr);if(seg!=='sovuq'){var n=4,tx=pp.querySelector('.ok-timer');tx.textContent=n+' soniyadan keyin Telegram o‘zi ochiladi';tmr=setInterval(function(){n--;if(n>0){tx.textContent=n+' soniyadan keyin Telegram o‘zi ochiladi'}else{clearInterval(tmr);tx.textContent='';location.href=url}},1000)}pp.classList.add('done');pp.querySelector('.pp-box').scrollTop=0;f.reset();ph.value='+998 ';mark();btn.disabled=false;btn.textContent='Ariza yuborish'};
+    var seg=segment(d);d.filtr=seg;var msg='Assalomu alaykum! Saytda kursga ariza qoldirdim.\nIsmim: '+d.name+'\nFormat: '+d.format.split(' — ')[0]+'\n#'+seg+'_lid';var url='https://t.me/'+TG+'?text='+encodeURIComponent(msg);var done=function(){pp.classList.remove('hot','cold');pp.classList.add('hot');var a=pp.querySelector('[data-tg]');a.href=url;clearInterval(tmr);if(true){var n=4,tx=pp.querySelector('.ok-timer');tx.textContent=n+' soniyadan keyin Telegram o‘zi ochiladi';tmr=setInterval(function(){n--;if(n>0){tx.textContent=n+' soniyadan keyin Telegram o‘zi ochiladi'}else{clearInterval(tmr);tx.textContent='';location.href=url}},1000)}pp.classList.add('done');pp.querySelector('.pp-box').scrollTop=0;f.reset();ph.value='+998 ';mark();btn.disabled=false;btn.textContent='Ariza yuborish'};
     if(ENDPOINT.indexOf('https://')!==0){console.warn('ENDPOINT sozlanmagan',d);return done()}
     fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)}).then(done).catch(function(){btn.disabled=false;btn.textContent='Ariza yuborish';alert('Internet bilan muammo. Qaytadan urinib ko‘ring.')});
   });
