@@ -388,7 +388,6 @@ body.lock{overflow:hidden}
       <h1 class="h" data-a data-d="2">Millionlar<span class="it">haqida</span>gaplashamiz</h1>
       <p class="sub" data-a data-d="3">Telefonda professional syomka, montaj, ssenariy va Instagram strategiyasini <b>noldan o‘rganasiz</b> va kontentdan daromad topishni boshlaysiz.</p>
       <div class="cta-row" data-a data-d="4">
-        <a href="#ariza" class="btn" data-open>Ariza qoldirish <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <div class="offer"><b>Hozir chegirma narxlarda</b><span class="sep"> · </span>Joylar soni cheklangan</div>
       </div>
     </div>
@@ -495,7 +494,6 @@ body.lock{overflow:hidden}
           <li class="no"><i>✕</i>Kurator bo‘lmaydi</li>
         </ul>
         <div class="pr"><div class="old">400 $</div><div class="now">200 $</div><div class="som">≈ 2 400 000 so‘m</div></div>
-        <a href="#ariza" class="btn" data-open>Ariza qoldirish</a>
       </div>
       <div class="tc" data-a data-d="1">
         <div class="lbl">02 · Online · kurator</div>
@@ -508,7 +506,6 @@ body.lock{overflow:hidden}
           <li class="no"><i>✕</i>Alikhan Aba bilan 1 ga 1 ishlash yo‘q</li>
         </ul>
         <div class="pr"><div class="old">500 $</div><div class="now">300 $</div><div class="som">≈ 3 600 000 so‘m</div></div>
-        <a href="#ariza" class="btn" data-open>Ariza qoldirish</a>
       </div>
       <div class="tc vip" data-a data-d="2">
         <div class="badge">Toshkentda · offline</div>
@@ -523,7 +520,6 @@ body.lock{overflow:hidden}
           <li><i>✓</i>2 kunda 1 dars, har biri 2 soat</li>
         </ul>
         <div class="pr"><div class="old">2 000 $</div><div class="now">1 500 $</div><div class="som">≈ 18 000 000 so‘m</div></div>
-        <a href="#ariza" class="btn" data-open>Ariza qoldirish</a>
       </div>
     </div>
   </div>
@@ -582,7 +578,7 @@ body.lock{overflow:hidden}
       <div><div class="lbl">Hujjat</div><div class="n">Sertifikat</div><div class="t">rasmiy, har bir o‘quvchiga</div></div>
       <div><div class="lbl">Yakun</div><div class="n">Bitiruv</div><div class="t">kechasi va networking</div></div>
     </div>
-    <div class="gift" data-a data-d="1"><p>🎓 Kurs yakunida <span>bitiruv kechasi va rasmiy sertifikat.</span></p><a href="#ariza" class="btn" data-open>Ariza qoldirish</a></div>
+    <div class="gift" data-a data-d="1"><p>🎓 Kurs yakunida <span>bitiruv kechasi va rasmiy sertifikat.</span></p></div>
   </div>
 </section>
 
@@ -693,7 +689,6 @@ body.lock{overflow:hidden}
   </div>
 </div>
 
-<div class="stk"><a href="#ariza" class="btn" data-open>Ariza qoldirish</a></div>
 </div>
 
 <script>
@@ -702,9 +697,6 @@ body.lock{overflow:hidden}
   document.querySelectorAll('.ab [data-a]').forEach(function(el){io.observe(el)});
   setTimeout(function(){document.querySelectorAll('.hero [data-a]').forEach(function(el){el.classList.add('in')})},150);
   document.querySelectorAll('.ab .gal img,.ab .ph img').forEach(function(i){i.onerror=function(){this.style.display='none'}});
-  var stk=document.querySelector('.ab .stk'),hero=document.querySelector('.hero'),fin=document.getElementById('reg');
-  function sv(){var y=window.scrollY,h=hero.offsetHeight,f=fin.getBoundingClientRect().top;stk.classList.toggle('on',y>h*.8&&f>window.innerHeight*.6)}
-  window.addEventListener('scroll',sv,{passive:true});sv();
 
 })();
 </script>
