@@ -661,7 +661,6 @@ body.lock{overflow:hidden}
       </div>
       <div class="fl" data-f="budget"><span>Kurs uchun qancha byudjet ajrata olasiz? <i>*</i></span>
         <label class="rd"><input type="radio" name="budget" value="0">Pul ajrata olmayman</label>
-        <label class="rd"><input type="radio" name="budget" value="100-300">100–300 $</label>
         <label class="rd"><input type="radio" name="budget" value="300">300 $</label>
         <label class="rd"><input type="radio" name="budget" value="300-500">300–500 $</label>
         <label class="rd"><input type="radio" name="budget" value="500-1000">500–1 000 $</label>
@@ -724,7 +723,7 @@ body.lock{overflow:hidden}
   /* FILTR: hamma lid Telegram adminga yo'naltiriladi; xabardagi #issiq_lid / #iliq_lid / #sovuq_lid belgisi bilan ajratiladi */
   function segment(d){
     if(d.budget==='0'||d.when==='Unchalik emas'||d.ready==='Hozircha tayyor emasman'||d.goal==='Shunchaki qiziqish, o‘zim uchun'||(d.job==='Ishsizman'&&d.income==='Hozircha daromadim yo‘q'))return 'sovuq';
-    if(d.budget==='1000'||d.budget==='1500')return 'issiq';
+    if(d.budget==='500-1000'||d.budget==='1000'||d.budget==='1500')return 'issiq';
     if((d.when==='Zarur'||d.when==='Juda muhim')&&d.income!=='Hozircha daromadim yo‘q')return 'issiq';
     return 'iliq';
   }
