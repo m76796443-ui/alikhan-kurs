@@ -659,6 +659,11 @@ body.lock{overflow:hidden}
         <label class="rd"><input type="radio" name="when" value="Unchalik emas">Unchalik emas</label>
         <div class="em">Variantlardan birini tanlang</div>
       </div>
+      <div class="fl" data-f="budget"><span>Kurs uchun qancha byudjet ajrata olasiz? <i>*</i></span>
+        <label class="rd"><input type="radio" name="budget" value="300">300 $</label>
+        <label class="rd"><input type="radio" name="budget" value="1500">1 500 $</label>
+        <div class="em">Variantlardan birini tanlang</div>
+      </div>
       <div class="fl" data-f="ready"><span>Kursga to‘lov qilishga tayyormisiz? <i>*</i></span>
         <label class="rd"><input type="radio" name="ready" value="Ha, tayyorman">Ha, tayyorman 🚀</label>
         <label class="rd"><input type="radio" name="ready" value="Ha, lekin avval savollarim bor">Ha, lekin avval savollarim bor ✅</label>
@@ -714,6 +719,7 @@ body.lock{overflow:hidden}
   /* FILTR: hamma lid Telegram adminga yo'naltiriladi; xabardagi #issiq_lid / #iliq_lid / #sovuq_lid belgisi bilan ajratiladi */
   function segment(d){
     if(d.when==='Unchalik emas'||d.ready==='Hozircha tayyor emasman'||d.goal==='Shunchaki qiziqish, o‘zim uchun'||(d.job==='Ishsizman'&&d.income==='Hozircha daromadim yo‘q'))return 'sovuq';
+    if(d.budget==='1500')return 'issiq';
     if((d.when==='Zarur'||d.when==='Juda muhim')&&d.income!=='Hozircha daromadim yo‘q')return 'issiq';
     return 'iliq';
   }
@@ -734,8 +740,8 @@ body.lock{overflow:hidden}
   f.addEventListener('change',function(e){var el=e.target.closest('.fl');if(el)el.classList.remove('err')});
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var d={name:f.elements['name'].value.trim(),phone:ph.value.trim(),instagram:f.elements['instagram'].value.trim(),job:rv('job'),income:rv('income'),goal:rv('goal'),level:rv('level'),format:rv('format'),when:rv('when'),ready:rv('ready')};
-    var keys=['name','phone','instagram','job','income','goal','level','format','when','ready'];
+    var d={name:f.elements['name'].value.trim(),phone:ph.value.trim(),instagram:f.elements['instagram'].value.trim(),job:rv('job'),income:rv('income'),goal:rv('goal'),level:rv('level'),format:rv('format'),when:rv('when'),budget:rv('budget'),ready:rv('ready')};
+    var keys=['name','phone','instagram','job','income','goal','level','format','when','budget','ready'];
     var bad=keys.map(function(k){
       if(k==='name'||k==='instagram')return set(k,d[k].length<2);
       if(k==='phone')return set(k,!okPhone());
@@ -743,7 +749,7 @@ body.lock{overflow:hidden}
     });
     var i=bad.indexOf(true);
     if(i>-1){var el=f.querySelector('[data-f="'+keys[i]+'"]');el.scrollIntoView({behavior:'smooth',block:'center'});var inp=el.querySelector('input[type=text],input[type=tel]');if(inp)inp.focus({preventScroll:true});return}
-    d.page=location.href;d.utm=location.search.slice(1);
+    d.page=location.href;var u=location.search.slice(1);d.utm='byudjet='+d.budget+(u?'&'+u:'');
     btn.disabled=true;btn.textContent='Yuborilmoqda...';
     var seg=segment(d);d.filtr=seg;var msg='Assalomu alaykum! Kurs narxlari haqida ma’lumot olmoqchiman.';var url='https://t.me/'+TG+'?text='+encodeURIComponent(msg);var done=function(){pp.classList.remove('hot','cold');pp.classList.add('hot');var a=pp.querySelector('[data-tg]');a.href=url;clearInterval(tmr);if(true){var n=4,tx=pp.querySelector('.ok-timer');tx.textContent=n+' soniyadan keyin Telegram o‘zi ochiladi';tmr=setInterval(function(){n--;if(n>0){tx.textContent=n+' soniyadan keyin Telegram o‘zi ochiladi'}else{clearInterval(tmr);tx.textContent='';location.href=url}},1000)}pp.classList.add('done');pp.querySelector('.pp-box').scrollTop=0;f.reset();ph.value='+998 ';mark();btn.disabled=false;btn.textContent='Ariza yuborish'};
     if(ENDPOINT.indexOf('https://')!==0){console.warn('ENDPOINT sozlanmagan',d);return done()}
